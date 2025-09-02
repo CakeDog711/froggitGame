@@ -1,0 +1,19 @@
+scene.set_background_image(assets.image("""
+    scene-main
+    """))
+music.play(music.create_song(assets.song("""
+        HappySong
+        """)),
+    music.PlaybackMode.LOOPING_IN_BACKGROUND)
+varPlayer = sprites.create(assets.image("""
+        Froggit-Sprite
+        """),
+    SpriteKind.player)
+animation.run_image_animation(varPlayer,
+    assets.animation("""
+        Froggit-Animation-Front
+        """),
+    200,
+    True)
+varPlayer.set_stay_in_screen(True)
+controller.move_sprite(varPlayer)
